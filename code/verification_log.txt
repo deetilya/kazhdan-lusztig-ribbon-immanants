@@ -1,0 +1,10 @@
+Bruhat ranks and simultaneous reversal through S5: 15018 pairs
+R, KL and signed inverse through S4: 618 pairs, 237 supported
+Interval Hom/Ext: 18674 ordered pairs in 62 orientation words
+Literal three-letter tableaux: 63 ribbons of sizes 1 through 6
+3 by 4 box, 1 to 10 cells, at most 5 copies: 2684 inputs, 1493 distinct after translation
+With a content gap: 478, with a simultaneous cut: 846
+Exact Schur expansions: 5391 feasible (2114 with empty intervals), 3953 infeasible and zero
+Transfer by flag counts for at most 5 cells: 1089 matches
+Empty determinant = 1. Invalid endpoint control = -s_(2,2).
+PASS

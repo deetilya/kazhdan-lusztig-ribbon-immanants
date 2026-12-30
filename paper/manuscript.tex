@@ -1,0 +1,1068 @@
+\documentclass[11pt]{article}
+\usepackage{iftex}
+\ifXeTeX
+\else
+  \pdfoutput=1
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Schur positivity of Kazhdan--Lusztig immanants of ribbon decomposition matrices},
+ pdfauthor={Raditya Muhyidin Wijaya},
+ pdfsubject={Algebraic combinatorics and representations of type A quivers}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\coef}{\overline{\mathbb Q}_{\ell'}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Ic}{\operatorname{IC}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Imm}{\operatorname{Imm}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Fl}{\operatorname{Fl}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\ww}{w_{\mathrm{long}}}
+\newcommand{\row}{\mathrm H}
+\newcommand{\col}{\mathrm V}
+\newcommand{\eqo}{\leftarrow}
+\newcommand{\length}{\ell}
+\newcommand{\tot}{\operatorname{tdim}}
+\newcommand{\Orb}{\mathcal P}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title{\bfseries\Large Schur positivity of Kazhdan--Lusztig immanants\\
+ of ribbon decomposition matrices}
+\author{Raditya Muhyidin Wijaya\\[3pt]
+ \normalsize Independent Researcher\\
+ \small\href{https://orcid.org/0009-0000-7625-6596}{ORCID 0009-0000-7625-6596}}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the conjecture of Nguyen and Pylyavskyy on ribbon
+decomposition matrices. More precisely, each feasible Kazhdan--Lusztig
+immanant is a single Kazhdan--Lusztig immanant of a generalized
+Jacobi--Trudi matrix indexed by the cells of the shape. Its entries depend
+only on their contents. We encode turns of the ribbon by the orientation
+of a type \(A\) quiver. Two complete flags recover the Kazhdan--Lusztig
+matrix on feasible matchings of ribbon endpoints, including matchings
+with empty intervals. A second family of flags records semistandard
+fillings. Fourier--Deligne transform transports the multiplicities of
+these flag maps to the equioriented quiver, where the Jacobi--Trudi
+positivity theorem applies.
+\end{abstract}
+
+\section{The conjecture and a reduction to complete functions}
+
+Nguyen and Pylyavskyy proved Schur positivity for Temperley--Lieb
+immanants of ribbon decomposition matrices by giving crystals on shuffle
+tableaux \cite[Theorem~1.1]{NP}. Their Conjecture~1.2 asks for the same
+positivity for every Kazhdan--Lusztig immanant. We prove this by changing
+both the matrix and the permutation. In the new matrix, each cell of the
+skew shape contributes a row and a column, regardless of how the ribbon
+turns.
+
+\subsection{Conventions}
+Write \(\Lambda\) for the ring of symmetric functions over \(\Z\).
+Schur positivity means membership in
+\(\bigoplus_\nu\N s_\nu\), with \(0\in\N\).
+Use English coordinates, with row increasing downwards and column to
+the right. The content of \((i,j)\) is \(j-i\). An infinite ribbon \(R\)
+has a cell \(r_c=(\rho_c,\rho_c+c)\) of each content \(c\in\Z\), with
+successive steps east or north and constant steps on each far tail.
+For a half-open interval write \(s_{[a,b)_R}\) for the tableau generating
+function on \(r_a,\ldots,r_{b-1}\), with value \(1\) if \(a=b\) and \(0\)
+if \(a>b\). Rows are weakly increasing and columns strictly increasing.
+In order of increasing content the conventions are
+\[
+\begin{array}{ccccc}
+\toprule
+\text{step}&r_{c+1}-r_c &\text{tableau entries}&
+ s_{[c,c+2)_R}&\text{quiver arrow}\\
+\midrule
+\row &(0,1)&T_c\le T_{c+1}&h_2=s_{(2)}&c+1\longrightarrow c\\
+\col &(-1,0)&T_c>T_{c+1}&e_2=s_{(1,1)}&c\longrightarrow c+1\\
+\bottomrule
+\end{array}
+\]
+The translates \(R+(k,k)\) tile the plane. A skew shape \(S=\lambda/\mu\)
+is compatible if every nonempty intersection with a translate is a
+single content interval. Order the occupied translates by increasing
+\(k\), from northwest to southeast, and denote their intervals by
+\([a_i,b_i)\), \(1\le i\le n\). We call \(a_i\) a start and \(b_i\) an
+end, following increasing content. The network in \cite{NP} travels in
+the opposite direction. Our matrix is exactly \cite[Definition~2.2]{NP},
+\[
+ A=A_{S,R}=\bigl(s_{[a_j,b_i)_R}\bigr)_{1\le i,j\le n}.
+\]
+
+For \(w\in S_n\) put \(\Pi_w(A)=\prod_i A_{i,w(i)}\).
+Permutations compose as functions, \(\length(w)\) counts inversions,
+and \(\ww(i)=n+1-i\). Use the ordinary Kazhdan--Lusztig polynomials
+\(P_{v,w}(q)\), zero unless \(v\le w\) in Bruhat order. We use the
+normalization of \cite{KL,RS},
+\begin{equation}\label{eq:imm}
+ \Imm_v(A)=\sum_{w\ge v}(-1)^{\length(w)-\length(v)}
+ P_{\ww w,\ww v}(1)\,\Pi_w(A).
+\end{equation}
+Thus \(\ww w\) complements values. By Kazhdan--Lusztig inversion
+\cite[Theorem~3.1]{KL},
+\begin{equation}\label{eq:inverse}
+ \Pi_v(A)=\sum_{w\ge v}P_{v,w}(1)\Imm_w(A).
+\end{equation}
+Call \(w\) feasible if \(a_{w(i)}\le b_i\) for every \(i\).
+Equality is allowed in this test.
+
+\begin{theorem}\label{thm:main}
+Let \(S\) be compatible with \(R\). List all \(m=|S|\) cell contents,
+with repetitions, as \(c_1\ge\cdots\ge c_m\), and put
+\[
+ J_S=(h_{c_i+1-c_j})_{1\le i,j\le m},
+ \qquad h_0=1,\qquad h_r=0\quad(r<0).
+\]
+For each feasible \(v\in S_n\) there exists \(z\in S_m\) such that
+\(\Imm_v(A_{S,R})=\Imm_z(J_S)\). For infeasible \(v\) the immanant
+vanishes. In particular all these immanants are Schur-positive.
+\end{theorem}
+
+Adding the same sufficiently large integer to \(c_i+1\) and \(c_j\)
+gives two weakly decreasing nonnegative sequences. Hence the last
+assertion follows from Haiman's theorem \cite[Theorem~1.5]{Haiman} in
+the immanant form of Rhoades and Skandera
+\cite[Proposition~2.3 in the author version]{RS}. The allowance for
+repeated parameters is important. The equality holds in \(\Lambda\)
+and supplies one finite list of nonnegative coefficients for every
+finite alphabet, including the empty alphabet.
+
+\begin{example}\label{ex:turn}
+Take \(S=(2,2)\) and the steps \(\row,\col\) from content \(-1\)
+to \(1\). With \(r_{-1}=(1,0)\) in zero-based coordinates the copies
+are \([0,1)\) and \([-1,2)\). Thus
+\[
+ A=\begin{pmatrix}h_1&h_2\\ e_2&s_{(2,1)}\end{pmatrix},
+ \qquad
+ J_S=\begin{pmatrix}
+ h_1&h_2&h_2&h_3\\
+ 1&h_1&h_1&h_2\\
+ 1&h_1&h_1&h_2\\
+ 0&1&1&h_1
+ \end{pmatrix}.
+\]
+Here \(\Imm_{12}(A)=s_{(2,2)}=\Imm_{3412}(J_S)\) and
+\(\Imm_{21}(A)=h_2e_2=\Imm_{1432}(J_S)\), as one can also check
+from \eqref{eq:imm}. The turn affects the choice of permutation.
+\end{example}
+
+The proof has two independent comparisons. First we attach a symmetric
+function to each quiver orbit by inverting a matrix of intersection
+cohomology dimensions. We show that changing orientation permutes these
+functions. Then we give a smooth comparison with pairs of flags. Applied
+to the original ribbon it identifies the relevant orbits using \(n\)
+labels. Applied to the equioriented path it uses \(m\) labels and all
+orbits. This second application is the equioriented construction of
+Zelevinsky \cite{Zel}, in the form discussed by Henderson
+\cite[Theorem~1.1]{Hen}. We include it to keep both comparisons over the
+same field and to account for repeated contents.
+
+\section{Intervals, flags and coefficients}\label{sec:flags}
+
+Use a finite interval of integer vertices containing the contents, with
+arrows as in the table. Zero-dimensional vertices may be included.
+Work over \(\kk=\cl{\mathbb F}_p\) with geometric constructible
+\(\coef\)-complexes with \(\ell'\) a prime different from \(p\).
+Fix graded spaces \(V_t\) of
+dimensions \(v_t\), and write
+\[
+ X_Q=\bigoplus_{\alpha:t\to u}\Hom(V_t,V_u),\qquad
+ H_V=\prod_t\GL(V_t).
+\]
+The interval \(I[a,b)\) has a line at each vertex \(a\le t<b\),
+identity maps inside and zero elsewhere. We omit empty intervals.
+By Gabriel's classification for a path
+\cite[Theorem~2.5 and Section~4]{CdS}, a representation is a direct
+sum of intervals with unique multiplicities. Thus \(H_V\) has finitely
+many orbits \(\cO_M\) on \(X_Q\).
+The stabilizer \(\Aut_Q(M)\) is the unit group in \(\End_Q(M)\),
+a nonempty principal open subset of a vector space by the determinant
+test. It is smooth and connected, over \(\kk\) as well as over
+\(\mathbb C\). Equivariant local systems on a homogeneous orbit are
+therefore constant. Indeed their pullback to \(H_V\) is trivialized by
+equivariance and the descent action on the fiber factors through the
+component group of the stabilizer.
+
+Let \(\Ic_M\) be the intermediate extension of the constant sheaf on
+\(\cO_M\) shifted by \(\dim\cO_M\), extended by zero off its closure.
+For a complex \(C\) at a point put
+\(\tot C=\sum_i\dim H^i(C)\). Set
+\begin{equation}\label{eq:D}
+ D_Q(M,N)=\tot(\Ic_N)_M,\qquad
+ B_Q(M)=\prod_{I[a,b)\text{ in }M}s_{[a,b)_R}.
+\end{equation}
+Factors include multiplicities. We can use this definition for any
+oriented path by reading its arrows as ribbon steps. The matrix \(D_Q\)
+is unitriangular in any linear extension of orbit closure order, with
+smaller orbits first. Define \(L_Q(N)\in\Lambda\) by
+\begin{equation}\label{eq:L}
+ B_Q(M)=\sum_N D_Q(M,N)L_Q(N).
+\end{equation}
+These functions are homogeneous of degree \(\sum_t v_t\) whenever
+nonzero. We now realize their monomial coefficients by proper maps.
+
+\subsection{An order on starts}
+
+Read vertices in increasing numerical order. Insert a new vertex at
+the beginning of a list for \(\row\), and at the end for \(\col\).
+Start the list with the first vertex. Let \(\prec\) denote the resulting
+order, from beginning to end.
+
+\begin{lemma}\label{lem:ext}
+For two nonempty intervals \(I,J\), if \(\Ext^1_Q(I,J)\ne0\) then the
+start of \(I\) strictly precedes the start of \(J\) in \(\prec\).
+\end{lemma}
+\begin{proof}
+For any \(I,J\), the kernel and cokernel of
+\[
+ \partial:\bigoplus_t\Hom(I_t,J_t)\longrightarrow
+ \bigoplus_{\alpha:t\to u}\Hom(I_t,J_u),\qquad
+ f\longmapsto (J_\alpha f_t-f_u I_\alpha)_\alpha
+\]
+are \(\Hom_Q(I,J)\) and \(\Ext^1_Q(I,J)\), respectively. For the
+cokernel, split an extension at each vertex. Off-diagonal arrow blocks
+are arbitrary since the quiver has no relations, and changing the
+splittings adds a coboundary.
+
+On an overlap of \(k>0\) vertices the map has \(k\) variables and
+\(k-1\) internal differences, up to signs. The only other possible
+rows evaluate an endpoint variable at the left or right boundary.
+The internal rows together with at most one such evaluation are
+independent. A nonzero cokernel thus requires the left evaluation.
+Equal starts preclude it. If \(I\) starts earlier numerically, this
+evaluation requires the arrow into the later start from the left,
+so that \(J\) was inserted last. If \(J\) starts earlier, the arrow
+points left and \(I\) was inserted first. For disjoint intervals the
+only possible row is an arrow from \(I\) to \(J\) across an adjacent
+boundary, with the same order in either direction.
+\end{proof}
+
+\subsection{The flag fibers}
+
+A type is a list of steps, each adding a positive dimension at one
+vertex, with prescribed totals \(v_t\). Write \(\cB\) for the product
+of the corresponding partial flag varieties. Let
+\[
+ \widetilde X_Q=\{(x,F)\in X_Q\times\cB:
+ x_\alpha F_t^j\subset F_u^j\ \text{for all }\alpha:t\to u,\ j\},
+ \qquad \pi_Q(x,F)=x .
+\]
+Here \(F^0=0\), the flags are increasing, and their last space is \(V\).
+If \(r_{j,t}\) is the increment, the projection to \(\cB\) is a vector
+bundle of rank
+\begin{equation}\label{eq:bundle}
+ \sum_{\alpha:t\to u}\sum_{i<j}r_{i,u}r_{j,t}.
+\end{equation}
+Indeed, in local flag frames a block from step \(j\) to step \(i\)
+is allowed precisely when \(i\le j\), and adjacent vertices never
+jump together. Thus the total space is smooth and irreducible.
+The map \(\pi_Q\) is proper by closed incidence and projectivity of
+\(\cB\).
+
+Fix a splitting of \(M\) into individually distinguished intervals.
+A coordinate flag uses the lines of this splitting at each vertex.
+The following calculation is a specialization of the vector bundle
+stratification for quiver flags in
+\cite[Proposition~2.18 and Theorem~2.21]{Mak}. We give the argument
+to identify the count in our conventions.
+
+\begin{lemma}\label{lem:count}
+The fiber \(\pi_Q^{-1}(M)\) has no odd cohomology and its total
+Betti number is the number of stable coordinate flags of the given
+type.
+\end{lemma}
+\begin{proof}
+Induct on the number of summands, the zero case being immediate.
+Write \(M=A\oplus B\) where \(A\) is one interval with last start
+under \(\prec\) among the summands. Then \(\Ext^1_Q(A,B)=0\) by
+Lemma~\ref{lem:ext}. Stratify by all dimensions of the projections
+of \(F_t^j\) to \(A_t\). The dimensions of \(F_t^j\cap B_t\) follow
+by subtraction. The strata have a closed filtration since upper
+bounds on all projection ranks are closed conditions. Indeed a lower
+ideal of the finite set of rank arrays is a union of finitely many
+principal lower ideals.
+
+On one stratum put \(A^j=\operatorname{pr}_A F^j\) and \(B^j=F^j\cap B\).
+Constant ranks make these flags algebraic in \(F\). The base is the
+product of the corresponding stable flag varieties in \(A\) and \(B\),
+with repetitions allowed. The factor for \(A\) is empty or a point.
+For fixed base flags put
+\[
+ \begin{aligned}
+ C^0&=\bigoplus_t\Hom(A_t,B_t),&
+ C^0_F&=\{f:f_t A_t^j\subset B_t^j\ \text{for all }t,j\},\\
+ C^1&=\bigoplus_{\alpha:t\to u}\Hom(A_t,B_u),&
+ C^1_F&=\{g:g_\alpha A_t^j\subset B_u^j\ \text{for all }\alpha,j\}.
+ \end{aligned}
+\]
+The graded lifts are parametrized by \(C^0/C^0_F\) via
+\(F^j=\{(a,f(a)+b):a\in A^j,\ b\in B^j\}\).
+To see surjectivity, lift a basis of each \(A_t\) adapted to its flag
+at the first step where each basis vector appears. The ambiguity is
+exactly \(C^0_F\). These constructions are regular in local flag
+charts, where the lifts are ordinary graph coordinates.
+
+Stability of the base flags gives \(\partial C^0_F\subset C^1_F\).
+Stability of the lift asks that its class lie in the kernel of
+\[
+ C^0/C^0_F\longrightarrow C^1/C^1_F .
+\]
+Both quotients are vector bundles, as their forbidden blocks have
+fixed sizes in adapted bases. The map is surjective on every fiber
+by the Ext vanishing. Its kernel is therefore a vector bundle over
+the base. The zero section gives split flags. Precisely the split
+flags over coordinate flags of the base are coordinate flags.
+
+By induction, compactly supported cohomology of the base is even.
+For a vector bundle of rank \(s\) it shifts by \(2s\) with a Tate
+twist, preserving its total dimension. The long exact sequences for
+the filtration thus add these dimensions and preserve evenness.
+Finally the fiber is projective.
+\end{proof}
+
+\subsection{The semistandard sum}
+
+For letters \(1,\ldots,k\) and a monomial \(x^\beta\), take all arrays
+\(r_{i,t}\ge0\) with row sums \(\beta_i\) and column sums \(v_t\).
+Make a type by sorting \((i,t)\) first by increasing letter, then by
+\emph{increasing content}, dropping zero entries. Write \(K_Q(r)\)
+for \(R\pi_{Q!}\coef[\dim\widetilde X_Q]\) for this type. Define
+\(m_Q(r,N)\) to be the sum over all perverse degrees of the
+multiplicities of \(\Ic_N\) in \(K_Q(r)\).
+
+\begin{proposition}\label{prop:coeff}
+For every \(N\) one has
+\[
+ [x^\beta]L_Q(N)=\sum_r m_Q(r,N).
+\]
+\end{proposition}
+\begin{proof}
+A coordinate flag assigns a letter to each interval line at each of
+its vertices. The head line of each nonzero arrow must enter before
+the tail line. On \(\row\) this allows equality of the letters,
+whereas on \(\col\) it forces a strict decrease in increasing content.
+All row and column comparisons follow from these adjacent ones
+because each row or column of a ribbon is traversed consecutively.
+The assignment also recovers \(r\). Thus Lemma~\ref{lem:count} gives
+\([x^\beta]B_Q(M)=\sum_r\tot K_Q(r)_M\) by proper base change.
+
+The incidence varieties and maps have split models over a finite
+field. The shifted constant sheaf on the smooth source is pure and its
+proper direct image is pure. By the decomposition theorem
+\cite[5.3.8 and 5.4.4--5.4.5]{BBD}, after passage to the algebraic
+closure the direct image is a direct sum of shifts of simple perverse
+sheaves. Their supports are orbit closures and their generic local
+systems are trivial. In detail, the perverse cohomology is equivariant
+and restricts on each orbit to complexes with equivariant cohomology
+local systems. Each simple constituent is a direct summand there,
+so its generic system is a summand of a constant system. Finite
+orbit stratification then gives precisely the indicated IC labels.
+Consequently
+\[
+ [x^\beta]B_Q(M)=\sum_N D_Q(M,N)\sum_r m_Q(r,N).
+\]
+There are no alternating signs since total dimensions add on shifted
+direct sums. Uniqueness in \eqref{eq:L} proves the claim.
+\end{proof}
+
+\section{Changing orientation}\label{sec:fourier}
+
+\begin{theorem}\label{thm:fourier}
+For two orientations \(Q,Q'\) on the same path with the same
+dimension vector there is a bijection \(\sigma\) of their orbit sets
+such that \(L_Q(N)=L_{Q'}(\sigma N)\) for every \(N\).
+\end{theorem}
+
+\begin{proof}
+Write \(X_Q=E_0\times E\) and \(X_{Q'}=E_0\times E^\vee\), where
+\(E_0\) consists of unchanged arrows. Pair each changed arrow with
+its reverse by \(\operatorname{tr}(yx)\) and sum these pairings.
+This identifies the second space with the relative dual over \(E_0\),
+equivariantly for \(H_V\). Put \(b=\dim E\). For a fixed nontrivial
+additive character \(\psi\) of \(\mathbb F_p\), the transform is
+\begin{equation}\label{eq:FT}
+ \cF(C)=Rp_{2!}\bigl(p_1^* C\otimes
+ \langle\, ,\,\rangle^*\cL_\psi\bigr)[b]
+\end{equation}
+on the fiber product over \(E_0\), with the two projections \(p_i\)
+and Artin--Schreier sheaf \(\cL_\psi\).
+Laumon's inversion and perversity theorems
+\cite[(1.2.2.3), (1.3.2.3)]{Lau} give a perverse exact equivalence.
+The quasi-inverse is the dual transform with the same character,
+followed by pullback by negation in \(E\) and the twist \((b)\).
+Equivariance of the pairing and compatibility with base change carry
+the equivariance isomorphism and its cocycle to the other side, also
+for the quasi-inverse. This is the change of orientation of
+\cite[Section~5, especially Corollary~5.6]{Lus}.
+
+In particular, a simple equivariant perverse sheaf goes to a simple
+one. Define \(\sigma N\) to be the unique dense orbit in
+\(\supp\cF(\Ic_N)\). The connected stabilizers proved above give
+\begin{equation}\label{eq:sigma}
+ \cF(\Ic_N)\simeq\Ic_{\sigma N}
+ \quad\text{as geometric perverse sheaves}.
+\end{equation}
+There is no cohomological shift in \eqref{eq:sigma}. We forget
+Frobenius structures, so a Tate twist of a geometric sheaf does not
+change its isomorphism class. Inversion proves bijectivity. In
+particular the map is independent of the type and the alphabet.
+
+We verify what happens to the flag maps, keeping track of the
+normalization. Fix any type as in Section~\ref{sec:flags}, and take
+as base the vector bundle over \(\cB\) of allowed unchanged arrows.
+Let its dimension be \(d\). Over this base the allowed changed arrows
+form a subbundle \(S\) of rank \(s\) in the trivial \(E\)-bundle.
+The trace pairs a block with its transposed block. A block from
+step \(j\) to step \(i\) is allowed for \(Q\) if \(i<j\).
+The paired block is allowed for \(Q'\) if \(j<i\). Equality is
+impossible. Thus the new bundle is exactly \(S^\perp\) of rank \(b-s\).
+
+The relative transform of the constant sheaf on \(S\), extended by
+zero and shifted by \(d+s\), is the constant sheaf on \(S^\perp\)
+extended by zero, shifted by \(d+b-s\) and twisted by \((-s)\).
+Indeed a fiber integral along \(S\) vanishes for a nonzero linear
+functional and gives \(\coef[-2s](-s)\) for the zero functional.
+For the vanishing, split off a line with nonzero functional. Its
+Artin--Schreier cohomology is the nontrivial character summand of
+the compactly supported cohomology of the cover
+\(u\mapsto u^p-u\) of the affine line, on which translations act
+trivially. The calculation glues by the vector bundle trace map.
+Adding the shift in \eqref{eq:FT} gives the stated normalization.
+
+The projection forgetting flags is proper, including on the base of
+allowed unchanged arrows. Base change and the projection formula
+therefore give
+\[
+ \cF(K_Q(r))\simeq K_{Q'}(r)(-s).
+\]
+In particular \(m_Q(r,N)=m_{Q'}(r,\sigma N)\) for every type.
+Proposition~\ref{prop:coeff} now proves the equality for all monomials.
+\end{proof}
+
+\subsection{Recovering the permutation of orbits}\label{sec:algorithm}
+
+For clarity, the bijection in \eqref{eq:sigma} can also be specified
+by a finite procedure using only interval flags and the target
+matrix \(D_{Q'}\). For each source orbit \(N\), list its intervals
+in increasing order of their starts under \(\prec\), breaking ties
+arbitrarily. Form a type \(T_N\) by adding each interval in turn, one
+vertex at a time, heads before tails inside that interval. Write
+\(b_{Q'}(T,M)\) for the coordinate flag count in \(M\).
+For every \(T_N\), solve
+\begin{equation}\label{eq:recover}
+ b_{Q'}(T_N,M)=\sum_P D_{Q'}(M,P)\,u(T_N,P).
+\end{equation}
+Then \(\sigma^{-1}P\) is the unique least \(N\) in source closure
+order with \(u(T_N,P)>0\).
+
+Indeed the source incidence map of type \(T_N\) has image
+\(\cl{\cO_N}\). On the nonempty open subset where every internal
+map of every interval subquotient is nonzero, the subquotients are
+the prescribed intervals. Each successive extension splits by
+Lemma~\ref{lem:ext}. Conversely the split module admits the indicated
+flag. Irreducibility of the incidence variety and properness give the
+image assertion. Hence the top orbit occurs with positive total
+multiplicity by proper base change, and every other constituent has
+smaller support. By Lemma~\ref{lem:count} and the decomposition
+argument, \(u(T_N,P)\) is the corresponding target multiplicity.
+The Fourier calculation applies to these types too, proving the rule.
+For a single arrow between lines, for instance, the point and the
+whole line are interchanged by \eqref{eq:FT}. One cannot identify the
+two orbit sets by keeping ranks fixed.
+
+\section{From diagonals to feasible matchings}\label{sec:diagonals}
+
+Return to a compatible \(S\) and set \(v_t=\#\{i:a_i\le t<b_i\}\).
+A cut \(t\) goes from content \(t-1\) to \(t\). A start at \(t\)
+is a birth and an end at \(t\) is a death. When needed, add empty
+diagonals just outside the shape. Denote the actual copy labels by
+\(k_1<\cdots<k_n\).
+
+\begin{lemma}[Diagonal boundaries]\label{lem:diagonal}
+At any cut there is at most one birth and at most one death.
+On \(\row\) a birth is at the low end of the active labels and a
+death at the high end. On \(\col\) the two ends are interchanged.
+Each maximal run of occupied contents uses a consecutive block of
+copy indices, distinct runs use disjoint blocks, and each run begins
+and ends at width one.
+\end{lemma}
+\begin{proof}
+Use zero-based rows and columns. For a partition \(\tau\) extend the
+row lengths by zeros and set
+\[
+ d_\tau(t)=\max\bigl(\{-1\}\cup
+ \{i\ge0:\tau_{i+1}-i>t\}\bigr).
+\]
+The integers \(\tau_{i+1}-i\) decrease strictly to minus infinity.
+Thus \(d_\tau(t+1)-d_\tau(t)\) is \(0\) or \(-1\).
+For \(t<0\), the rows \(i<-t\) with negative formal column are
+included for both partitions and disappear on subtraction.
+The active labels at \(t\) are exactly the integers in
+\[
+ (d_\mu(t)-\rho_t,\ d_\lambda(t)-\rho_t].
+\]
+Both bounds move by \(0\) or \(-1\) on \(\row\), and by \(0\) or
+\(1\) on \(\col\). This proves the cut and width assertions, even
+at an empty diagonal. Consecutive nonempty intervals overlap or
+are adjacent, so their union on a run is an integer interval.
+A copy cannot disappear and return by compatibility, proving
+disjointness.
+\end{proof}
+
+For feasible \(w\) set
+\[
+ M_w=\bigoplus_{i=1}^n I[a_{w(i)},b_i).
+\]
+The dimension at \(t\) is the number of starts through \(t\) minus
+the number of ends through \(t\), independent of \(w\).
+In particular \(B_Q(M_w)=\Pi_w(A)\).
+
+\begin{lemma}[The open set]\label{lem:open}
+Let \(U\subset X_Q\) require maximal rank at every cut except those
+with simultaneous birth and death, where rank at least \(v_t-1\)
+is required. Its orbits are exactly the distinct \(\cO_{M_w}\) for
+feasible \(w\). If an orbit closure contains a point of \(U\), that
+orbit lies in \(U\).
+\end{lemma}
+\begin{proof}
+For any interval splitting and arrow of rank \(r\) at cut \(t\),
+exactly \(v_{t-1}-r\) intervals end and \(v_t-r\) start there.
+Indeed \(r\) counts intervals crossing the cut in either orientation.
+For \(M_w\) only an equality \(a_{w(i)}=b_i=t\) can cancel events.
+This occurs only at a simultaneous cut, giving full rank there.
+Otherwise a simultaneous cut has corank one. All other ranks are
+maximal by Lemma~\ref{lem:diagonal}.
+
+Conversely the stated ranks force all the original events, except
+that at a full-rank simultaneous cut both events are missing.
+Restore there the unique empty interval \([t,t)\). The starts and
+the ends are separately distinct, so the completed list determines
+a unique feasible matching. This proves both exhaustion and
+injectivity. Finally \(U\) is open and invariant. A dense orbit in
+a closure meeting \(U\) must meet it and hence be contained in it.
+\end{proof}
+
+\subsection{Blocks and the middle of a run}
+
+The ends of the earliest run can use only starts in that run. Since
+the counts agree they exhaust those starts. Induction in time shows
+that feasible permutations preserve every run block. In copy order
+these blocks are consecutive, though their temporal order may differ.
+They define a standard parabolic subgroup. Bruhat order below one
+of its elements stays inside it by the subword criterion, and both
+the order and the polynomials factor over the blocks. The polynomial
+assertion also follows by using reduced words in separate factors in
+the Hecke algebra. The zero spaces at content gaps make \(X_Q\) a
+product, with orbit closures products and intersection complexes
+external products. Thus it suffices to compare orders and stalks on
+one run, now relabelled \(1,\ldots,n\).
+
+Within a run every birth extends the interval of \emph{all} labels
+seen so far at one end. Indeed an adjacent new label inside that
+interval would have to reappear. The same assertion holds for
+deaths in reverse time. Let \(p\) be the first death and \(q\) the
+last birth. If \(p>q\), choose a vertex where all copies are active
+as a common peak. In this case every permutation is feasible.
+
+Suppose \(p\le q\). If the first death is on \(\row\), the high
+side is permanently blocked for births, since the removed label
+cannot return and active labels cannot jump over it. Hence every
+birth from \(p\) through \(q\) is low, on \(\row\). No low death
+can occur before \(q\) in this portion, since it would block that
+last low birth, and the cut at \(q\) is itself on \(\row\).
+Thus every cut with an event in this portion is on \(\row\).
+If the first death is on \(\col\), dualize all vertex spaces and
+arrows of this run and reverse the copy order. Duality identifies
+the representation spaces by transpose, carries each interval to
+the interval with the same endpoints, and preserves stalk dimensions.
+Reversing labels at both ends changes \(w\) to
+\(\ww w\ww\). We use this operation only for the geometry.
+The effect on the flag convention is described below.
+
+Inside \(U\), an edge with no event is an isomorphism. It can be
+contracted for computing orbit singularities. Indeed, identify its
+two spaces by that isomorphism, transport the incident maps to the
+retained space, and record the isomorphism as an independent frame.
+The inverse uses its inverse matrix, regular on the isomorphism
+locus. This is a product with a general linear group after fixed
+choices of bases, and orbit strata are products with that group.
+We can therefore suppress unchanged cuts, including any horizontal
+or vertical stretches without events. The ribbon functions themselves
+are always computed before such contractions.
+
+\subsection{The two orders and the incidence conditions}
+
+We spell out the ranks for complete flags \(F,G\) of a space \(W\)
+of dimension \(n\). Use the order \(k_1,\ldots,k_n\) for the
+\emph{start} lines of \(F\) and the same order \(k_1,\ldots,k_n\)
+for the \emph{end} lines of \(G\). Thus for position \(w\), in a
+simultaneously adapted basis,
+\begin{equation}\label{eq:position}
+ F_i=\langle e_1,\ldots,e_i\rangle,\qquad
+ G_j=\langle e_{w(1)},\ldots,e_{w(j)}\rangle .
+\end{equation}
+The orbit of this pair is denoted \(\Orb_w\). A simultaneous basis
+is obtained by taking complements in \(F_i\cap G_j\) to the sum
+of the intersections with either index lowered by one. The new
+dimensions give a permutation matrix. In particular
+\[
+ R_w(i,j)=\dim(F_i\cap G_j)=\#\{h\le j:w(h)\le i\},
+ \qquad U_w(j,i+1)=j-R_w(i,j),
+\]
+where \(U_w(j,k)=\#\{h\le j:w(h)\ge k\}\) is the upper prefix
+count (with one-based indices). Thus \(v\le w\) means
+\(U_v\le U_w\), or \(R_v\ge R_w\) entrywise. This is the usual
+Schubert closure order with the identity minimal. In the dualized
+case both lists are \(k_n,\ldots,k_1\). The \(j\)-th end is then
+old end \(n+1-j\) and its start has new position
+\(n+1-w(n+1-j)\). This proves the simultaneous conjugation formula.
+Conjugation permutes the simple reflections \(s_i\mapsto s_{n-i}\)
+and preserves lengths, Bruhat order and \(P_{v,w}\) by the defining
+Hecke algebra construction.
+
+In the case \(p\le q\) after the indicated reduction, take as middle
+vertices the left boundary \(l=p-1\) through the right boundary
+\(r=q\), with any unchanged cuts suppressed. For the peak case take
+\(l=r\) to be that peak. Put
+\[
+ A_t=\#\{\text{starts after }t\},\qquad
+ D_t=n-\#\{\text{ends through }t\}\quad(l\le t\le r).
+\]
+Thus \(D_l=n,\ A_r=0,\ v_t=D_t-A_t\).
+The unborn starts form the first \(A_t\) labels and the dead ends
+the last \(n-D_t\), by the low birth and high death rules.
+Both \(A_t,D_t\) are nonincreasing. Define the closed variety
+\begin{equation}\label{eq:Z}
+ Z=\{(F,G)\in\Fl(W)^2:F_{A_t}\subset G_{D_t}
+       \text{ for every middle vertex }t\}.
+\end{equation}
+For a peak this is the full product.
+
+\begin{lemma}\label{lem:ideal}
+The orbits of \(Z\) are exactly the \(\Orb_w\) for feasible \(w\).
+Feasibility is a Bruhat lower ideal, also before the reductions.
+\end{lemma}
+\begin{proof}
+A forbidden pair is an end strictly before its matched start, so
+some vertex \(t\) sees that end dead and that start unborn. Such a
+vertex can be taken in the middle, since before it no end is dead
+and after it every start is born. At \(t\) the condition excluding
+such pairs is
+\[
+ w(\{D_t+1,\ldots,n\})\cap\{1,\ldots,A_t\}=\varnothing,
+ \quad\text{equivalently}\quad R_w(A_t,D_t)=A_t .
+\]
+This is precisely \eqref{eq:Z}. Equality of endpoints creates no
+forbidden vertex. The rank equalities are maximal intersection
+conditions and persist downwards in Bruhat order. Conjugation and
+the parabolic block description give the general assertion.
+\end{proof}
+
+\section{A smooth comparison with two flags}\label{sec:frames}
+
+We now prove the geometric assertion needed to invert
+\eqref{eq:L}. We describe the lifts over families, since counting
+choices on a fixed rank stratum would not establish smoothness
+across its boundary.
+
+\subsection{The tails}
+Going forward to \(l\) on the growth tail, begin with the unique flag
+of the zero space. At an inclusion \(V_{\rm old}\hookrightarrow
+V_{\rm new}\) append the whole new space to the transported flag.
+At a projection \(V_{\rm new}\twoheadrightarrow V_{\rm old}\)
+prepend its kernel and take preimages of the old flag.
+These operations are regular on the full-rank locus. The inclusion
+is a \(\col\) birth of a high label and the projection an \(\row\)
+birth of a low one. Thus the order at \(l\) is increasing in the
+labels of the born starts. Going backwards to \(r\) on the death
+tail, an \(\row\) death gives an inclusion adding a high end last,
+and a \(\col\) death a projection adding a low end first. This gives
+the increasing order of the remaining ends.
+
+Conversely, from either boundary flag reconstruct the tail outwards.
+Undo an inclusion by taking the penultimate flag space with its
+induced flag, and undo a projection by quotienting by the first
+line, again with its induced flag. Choose an arbitrary isomorphism
+of each such model space with the fixed space at that vertex.
+This gives all maps on the tail. Uniqueness of these isomorphisms
+given the boundary identification and the actual maps follows by
+restriction to the image of an injection or passage through the
+quotient by the kernel of a surjection. All images and kernels here
+have constant rank.
+
+\begin{proposition}\label{prop:frames}
+For a single reduced run there are smooth surjections
+\[
+ Z\xleftarrow{\ f\ }Y\xrightarrow{\ g\ }U
+ \quad\text{such that}\quad
+ f^{-1}(\Orb_w)=g^{-1}(\cO_{M_w})
+\]
+for every feasible \(w\).
+\end{proposition}
+\begin{proof}
+Over \(Z\) take the vector bundles
+\[
+ E_t=G_{D_t}/F_{A_t}\qquad(l\le t\le r).
+\]
+For consecutive middle vertices \(t,t'\) in increasing order,
+the arrow \(E_{t'}\to E_t\) is induced by
+\(G_{D_{t'}}\subset G_{D_t}\) and \(F_{A_{t'}}\subset F_{A_t}\).
+Use the quotient flag of \(F\) on \(W/F_{A_l}\) at the left and
+the restricted flag of \(G\) on \(G_{D_r}\) at the right.
+Extend the bundles and their maps to the tails by the preceding
+construction. Define
+\begin{equation}\label{eq:Y}
+ Y=\prod_{t,Z}\operatorname{Isom}(E_t,V_t),\qquad
+ g(F,G,(\phi_t))_\alpha=\phi_u\,E_\alpha\,\phi_t^{-1}
+ \quad(\alpha:t\to u).
+\end{equation}
+The product is over \(Z\), with one frame per vertex, just one
+at a common peak. Thus \(f\) is a product of frame torsors, smooth
+surjective of relative dimension \(\sum_t v_t^2\).
+
+For flags as in \eqref{eq:position}, the basis vector \(e_{w(i)}\)
+survives in \(E_t\) precisely when \(i\le D_t\) and \(w(i)>A_t\).
+This means \(a_{w(i)}\le t<b_i\). The tail rules have the same
+effect at the other vertices. Each surviving basis vector maps to
+itself when present on both sides of an arrow and maps to zero if
+absent at the head. Hence the image has type \(M_w\), including
+the omitted line for an empty interval. Lemma~\ref{lem:open}
+proves that \(g\) lands in \(U\) and that the asserted preimages
+agree.
+
+To prove smoothness and surjectivity of \(g\), we give a second
+presentation of \(Y\). Begin over \(U\) with the actual maps \(x\).
+Use the tails to obtain the two boundary flags on \(V_l,V_r\).
+With \(a=A_l\), choose an \(a\)-plane \(F_a\subset W\), an
+isomorphism \(\theta_l:V_l\iso W/F_a\), and a complete flag inside
+\(F_a\). Pull back the transported left boundary flag under
+\(W\to W/F_a\) to complete \(F\) above \(F_a\). Set \(G_n=W\).
+These choices form a Grassmann bundle, a frame torsor and a flag
+bundle of combined relative dimension
+\begin{equation}\label{eq:startdim}
+ a(n-a)+(n-a)^2+\binom a2 .
+\end{equation}
+
+Inductively at consecutive \(t,t'\) write
+\((A,D)=(A_t,D_t)\), \((A',D')=(A_{t'},D_{t'})\).
+We have \(F_A\subset G_D\) and
+\(\theta_t:V_t\iso G_D/F_A\). Choose
+\begin{equation}\label{eq:lift}
+ \begin{gathered}
+ h:V_{t'}\longrightarrow G_D/F_{A'},\qquad
+ \operatorname{pr} h=\theta_t x_{t'\to t},\qquad
+ \rk h=v_{t'},\\
+ \operatorname{pr}:G_D/F_{A'}\longrightarrow G_D/F_A .
+ \end{gathered}
+\end{equation}
+Before the rank condition, this is a torsor under the vector bundle
+\(\Hom(V_{t'},F_A/F_{A'})\), of rank \(v_{t'}(A-A')\).
+Indeed the quotient of bundles splits locally. The injective locus
+is open and is nonempty in each fiber exactly when
+\(\dim\ker x_{t'\to t}\le A-A'\). Necessity follows by restriction
+to the kernel. For sufficiency choose a splitting and add a map into
+\(F_A/F_{A'}\) which is injective on that kernel. This is a pointwise
+existence argument only. The bundle construction never chooses a
+kernel bundle for the varying arrow.
+
+For a birth alone the arrow is surjective with kernel of dimension
+one. For a death alone it is injective. At a simultaneous cut,
+\(A-A'=D-D'=1\) and \(v_t=v_{t'}\). The kernel is zero or a line,
+and in the latter case the added functional need only be nonzero
+on that line. Both cases give a nonempty open in an affine space of
+dimension \(v_{t'}\). Thus \eqref{eq:lift} is smooth surjective over
+the preceding choices at every step.
+
+Take \(G_{D'}\) to be the preimage of \(\im h\) in \(G_D\) under
+the quotient by \(F_{A'}\). Its dimension is \(v_{t'}+A'=D'\),
+and \(h\) supplies \(\theta_{t'}:V_{t'}\iso G_{D'}/F_{A'}\).
+When \(D'=D\) this recovers the same space. All dimensions from
+\(n\) to \(D_r\) occur, and \(A_r=0\), so the transported right
+boundary flag completes \(G\) below \(G_{D_r}\).
+The frames on the middle are \(\phi_t=\theta_t^{-1}\), and the
+tail frames are forced by the actual maps as above.
+
+This tower is isomorphic over \(U\) to \eqref{eq:Y}. In reverse,
+the lift \(h\) is the inverse frame followed by the inclusion of
+\(G_{D'}/F_{A'}\) into \(G_D/F_{A'}\). All the forward operations
+use subbundles of constant rank, quotients and invertible frames.
+They commute with base change and give inverse morphisms. The
+relative dimension of \(g\) is consequently
+\begin{equation}\label{eq:reldim}
+ n(n-a)+\binom a2+
+ \sum_{t,t'\ {\rm consecutive\ in\ the\ middle}}v_{t'}(A_t-A_{t'}).
+\end{equation}
+For a peak this is \(n^2\), with no lift steps. Restoring a contracted
+isomorphism adds the same independent isomorphism coordinate on
+the two sides of \(g\), leaving its relative dimension unchanged.
+\end{proof}
+
+\subsection{Stalks and the small symmetric group}
+
+For a smooth map \(h\) of pure relative dimension \(s\), the pullback
+of an intersection complex with constant generic system, shifted by
+\(s\), is the intersection complex on the inverse image. Indeed
+\(h^*[s]\) is perverse exact and commutes with intermediate extension
+by smooth base change for the open immersion and the image description
+of intermediate extension \cite[Sections~1.4 and 4.2]{BBD}.
+The assertion is local on the target and source. On reducible inverse
+images use the intermediate extension from the full smooth dense
+preimage. Smooth maps are open, hence the inverse image of a closure
+is the closure of the inverse image. In particular total stalk
+dimensions are unchanged. These facts apply also to restriction to
+an open subset.
+
+For pairs of complete flags, projection to the first flag is locally
+trivial with Schubert strata in the second flag. The
+Kazhdan--Lusztig intersection cohomology theorem \cite{KLIC} says
+that the total stalk dimension of \(\Ic(\cl{\Orb_w})\) at
+\(\Orb_v\) is \(P_{v,w}(1)\). In the normalization constant in
+degree zero on the open cell, the even stalk dimensions give the
+coefficients and odd stalks vanish. Perverse normalization changes
+only the shift.
+
+\begin{corollary}\label{cor:small}
+For feasible \(v,w\) in the original copy order,
+\[
+ D_Q(M_v,M_w)=P_{v,w}(1).
+\]
+Every term in \eqref{eq:L} contributing at \(M_v\) has label \(M_w\)
+for a feasible \(w\).
+\end{corollary}
+\begin{proof}
+Restrict the orbit closure in \(X_Q\) to \(U\). Its inverse image
+under \(g\) is the same closure as the inverse image of the flag
+orbit closure under \(f\), by Proposition~\ref{prop:frames}.
+The latter closure can be computed in the full flag product since
+\(Z\) is closed. Compare both stalks at a point above \(\Orb_v\)
+using the smooth pullbacks. The conjugation and product arguments
+in Section~\ref{sec:diagonals} restore the original labels and all
+runs. The last assertion follows from Lemma~\ref{lem:open}.
+\end{proof}
+
+\section{The equioriented comparison and the proof}\label{sec:conclusion}
+
+Orient every arrow towards smaller content, denoting this path by
+\(Q_{\eqo}\). Its interval functions are \(h_{b-a}\).
+We give a full-flag version of the equioriented comparison, allowing
+multiple events at a cut. In particular it applies to orbits obtained
+by Fourier transform without any restrictions on their endpoints.
+
+\begin{proposition}\label{prop:large}
+List the vertices \(t\) with multiplicity \(v_t\) as
+\(c_1\ge\cdots\ge c_m\), and put \(J=(h_{c_i+1-c_j})\).
+For every orbit \(N\) of \(Q_{\eqo}\) there is a permutation \(z_N\)
+of \(m\) letters for which \(L_{Q_{\eqo}}(N)=\Imm_{z_N}(J)\).
+\end{proposition}
+\begin{proof}
+Use starts \(c_j\) and ends \(c_i+1\). For a feasible \(x\), meaning
+\(c_{x(i)}\le c_i+1\), put
+\[
+ N_x=\bigoplus_i I[c_{x(i)},c_i+1).
+\]
+Then \(B_{Q_{\eqo}}(N_x)=\Pi_x(J)\), where the subscript denotes the
+permutation monomial of Section~1. Every interval splitting occurs.
+Indeed at a cut \(t\) with arrow rank \(r_t\) there are
+\(v_t-r_t\) actual starts and \(v_{t-1}-r_t\) actual ends. Insert
+\(r_t\) empty intervals at \(t\) to obtain exactly the specified
+multisets. Here the exterior ranks are zero.
+The interval multiplicities, including these forced empty ones,
+determine the numbers of pairs between every end block and every
+start block. Two permutations give the same orbit if and only if
+they differ by permutations within equal end and equal start
+blocks. Thus each label \(N\) corresponds to one double coset.
+Write \(z_N\) for its unique longest element.
+
+We justify the stalk comparison on \emph{all} representatives of a
+double coset. Include a zero vertex at each end of the path, and
+use the whole path as middle, with no tails. In an \(m\)-space put
+\[
+ A_t=\#\{j:c_j>t\},\qquad D_t=\#\{i:c_i\ge t\}.
+\]
+Now \(A_t,D_t\) start at \(m,m\), end at \(0,0\) and
+\(D_t-A_t=v_t\). Condition \eqref{eq:Z} on complete flags gives
+exactly the feasible orbits by the rank test of
+Lemma~\ref{lem:ideal}. Use the same frame bundles
+\eqref{eq:Y}. They map smoothly onto the \emph{entire}
+representation space. To verify this, begin with an arbitrary
+complete \(F\) and \(G_m=W\) at the left zero vertex. In
+\eqref{eq:lift}, \(A_{t-1}-A_t=v_t\), so every arrow admits an
+injective lift, including the zero arrow. The affine bundle has
+rank \(v_t^2\). Construct the indicated \(G_{D_t}\) as before.
+Refine the resulting partial flag \(G\) freely to a complete one by
+choosing flags in the successive quotients. These form smooth flag
+bundles with fiber dimensions \(\binom{D_{t-1}-D_t}{2}\).
+This gives the same inverse morphisms as in
+Proposition~\ref{prop:frames}, of constant relative dimension
+\[
+ \binom m2+\sum_t v_t^2+\sum_t\binom{D_{t-1}-D_t}{2},
+\]
+where the sums run over cuts. The basis test in that proposition
+identifies the image of position \(x\) with orbit \(N_x\).
+
+The inverse image of \(\cO_N\) now corresponds to the union of
+positions in its double coset. The dense position in this union
+is \(z_N\). For completeness, swap any adjacent ascent in an
+equal-end block, or any adjacent ascent of the inverse in an
+equal-start block. Each move increases Bruhat order and stays in
+the coset. At termination, both sets of blocks are decreasing.
+The prescribed block counts then force a unique permutation.
+Each block of positions takes values from the largest value blocks
+first, and within each value block its largest remaining values
+are used first. Thus every element is below this unique maximum.
+The smooth closure and stalk argument preceding
+Corollary~\ref{cor:small} gives, for every feasible \(x\),
+\begin{equation}\label{eq:allrep}
+ D_{Q_{\eqo}}(N_x,N)=P_{x,z_N}(1).
+\end{equation}
+This explains why the second index must be maximal and the first
+can be arbitrary.
+
+Define \(C_{z_N}=L_{Q_{\eqo}}(N)\) and \(C_z=0\) at all remaining
+permutations. Equations \eqref{eq:L} and \eqref{eq:allrep} give
+\(\Pi_x(J)=\sum_z P_{x,z}(1)C_z\). For infeasible \(x\) both sides
+vanish since feasibility is a lower ideal. Invert the full system
+by \eqref{eq:inverse} to obtain \(C_z=\Imm_z(J)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(S=\varnothing\) both matrices have size zero, with immanant
+\(1=s_\varnothing\). Otherwise take the dimension vector of content
+multiplicities. For feasible \(v\), Corollary~\ref{cor:small} gives
+\[
+ \Pi_v(A)=\sum_{\substack{w\ge v\\w\ {\rm feasible}}}
+            P_{v,w}(1)L_Q(M_w).
+\]
+Set the unknowns outside the feasible ideal to zero.
+For infeasible \(v\) the product \(\Pi_v(A)\) vanishes and the
+extended right side is zero by Lemma~\ref{lem:ideal}. This is
+precisely the triangular system \eqref{eq:inverse}. Its inverse
+gives zero at infeasible indices, and at feasible ones gives
+\[
+ \Imm_v(A)=L_Q(M_v)=L_{Q_{\eqo}}(\sigma M_v)
+           =\Imm_{z_{\sigma M_v}}(J_S)
+\]
+by Theorem~\ref{thm:fourier} and Proposition~\ref{prop:large}.
+The generalized Jacobi--Trudi positivity theorem now applies.
+\end{proof}
+
+\begin{example}[A simultaneous cut]
+On two adjacent one-dimensional spaces consider an \(\row\) cut
+with the higher label dying and the lower one born. If their
+intervals are \([1,2)\) and \([0,1)\) in increasing label order,
+the matrix is
+\(\left(\begin{smallmatrix}h_1&h_2\\1&h_1\end{smallmatrix}\right)\).
+The identity matching gives the zero arrow, while the transposition
+has an empty interval and gives an isomorphism. The two flag
+positions are a coincident pair of lines and a distinct pair.
+Their immanants are \(h_1^2-h_2=e_2\) and \(h_2\), respectively.
+Omitting the equality case would remove the subtraction in the
+first immanant.
+\end{example}
+
+\section*{Disclosure of AI Assistance and Verification Scope}
+OpenAI Codex and Google Antigravity assisted in the research and
+preparation of this manuscript. The human author bears full
+responsibility for the argument, references and conclusions.
+The accompanying program checks finite instances of the permutation,
+interval and symmetric function calculations. These checks do not
+verify the geometric theorems or prove the general assertion.
+There is no Lean 4 formalization of the proof presented here.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{BBD}
+A.~A. Beilinson, J. Bernstein and P. Deligne,
+\emph{Faisceaux pervers}, in \emph{Analyse et topologie sur les
+espaces singuliers, I}, Ast\'erisque \textbf{100} (1982), 5--171.
+
+\bibitem{CdS}
+G. Carlsson and V. de Silva,
+\href{https://doi.org/10.1007/s10208-010-9066-0}{\emph{Zigzag persistence}},
+Found. Comput. Math. \textbf{10} (2010), 367--405.
+See also \href{https://arxiv.org/abs/0812.0197}{arXiv:0812.0197}.
+
+\bibitem{Haiman}
+M. Haiman,
+\href{https://web.math.berkeley.edu/~mhaiman/ftp/heckeimm/jams1.pdf}{\emph{Hecke
+algebra characters and immanant conjectures}},
+J. Amer. Math. Soc. \textbf{6} (1993), 569--595.
+
+\bibitem{Hen}
+A. Henderson,
+\emph{Nilpotent orbits of linear and cyclic quivers and
+Kazhdan--Lusztig polynomials of type A},
+Represent. Theory \textbf{11} (2007), 95--121.
+\href{https://arxiv.org/abs/math/0501054}{arXiv:math/0501054}.
+
+\bibitem{KL}
+D. Kazhdan and G. Lusztig,
+\emph{Representations of Coxeter groups and Hecke algebras},
+Invent. Math. \textbf{53} (1979), 165--184.
+
+\bibitem{KLIC}
+D. Kazhdan and G. Lusztig,
+\emph{Schubert varieties and Poincar\'e duality},
+Proc. Sympos. Pure Math. \textbf{36} (1980), 185--203.
+
+\bibitem{Lau}
+G. Laumon,
+\href{https://doi.org/10.1007/BF02698937}{\emph{Transformation de Fourier,
+constantes d'\'equations fonctionnelles et conjecture de Weil}},
+Publ. Math. IH\'ES \textbf{65} (1987), 131--210.
+
+\bibitem{Lus}
+G. Lusztig,
+\emph{Quivers, perverse sheaves, and quantized enveloping algebras},
+J. Amer. Math. Soc. \textbf{4} (1991), 365--421.
+
+\bibitem{Mak}
+R. Maksimau,
+\emph{Flag versions of quiver Grassmannians for Dynkin quivers
+have no odd cohomology},
+\href{https://arxiv.org/abs/1909.04907v2}{arXiv:1909.04907v2} (2024).
+
+\bibitem{NP}
+S. Nguyen and P. Pylyavskyy,
+\emph{Temperley--Lieb immanants of ribbon decomposition matrices},
+\href{https://arxiv.org/abs/2605.12880v4}{arXiv:2605.12880v4} (2026).
+
+\bibitem{RS}
+B. Rhoades and M. Skandera,
+\href{https://doi.org/10.1016/j.jalgebra.2005.07.017}{\emph{Kazhdan--Lusztig
+immanants and products of matrix minors}},
+J. Algebra \textbf{304} (2006), 793--811.
+\href{https://mathweb.ucsd.edu/~bprhoades/klimm.ps.pdf}{Author version}.
+
+\bibitem{Zel}
+A.~V. Zelevinsky,
+\emph{Two remarks on graded nilpotent classes},
+Russian Math. Surveys \textbf{40}, no.~1 (1985), 249--250.
+\end{thebibliography}
+\end{document}
